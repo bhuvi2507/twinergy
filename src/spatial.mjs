@@ -1,0 +1,5 @@
+import {seatsOf,assetsOf,position,assetSize} from './layout.mjs';
+export const radiusFor=a=>Number.isFinite(a.radius)&&a.radius>=0?a.radius:a.type==='L'?95:a.type==='F'?180:null;
+const cache=new WeakMap();
+export function spatialMap(layout){if(cache.has(layout))return cache.get(layout);const seats=seatsOf(layout),assets=assetsOf(layout);const entries=assets.map(a=>{const p=position(a),[w,h]=assetSize(a),x=p.x+w/2,y=p.y+h/2,radius=radiusFor(a);return {id:a.id,type:a.type,x,y,radius,seatIds:seats.filter(s=>radius===null||Math.hypot(s.x-x,s.y-y)<=radius).map(s=>s.id)}});const byId=Object.fromEntries(entries.map(e=>[e.id,e]));const uncovered=type=>seats.filter(s=>!entries.some(e=>e.type===type&&e.seatIds.includes(s.id))).map(s=>s.id);const result={seats,entries,byId,unlit:uncovered('L'),uncooled:uncovered('F')};cache.set(layout,result);return result;}
+export function mappedOccupancy(a,c){const occupied=new Set(c.seats);return spatialMap(c.layout).byId[a.id]?.seatIds.filter(id=>occupied.has(id)).length??0;}

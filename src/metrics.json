@@ -1,0 +1,37 @@
+{
+  "energy": {
+    "records": 6000,
+    "training": 4200,
+    "unusedValidation": 900,
+    "test": 900,
+    "correct": 900,
+    "singleCorrect": 900,
+    "matrix": {
+      "OFF": {
+        "OFF": 574
+      },
+      "ON": {
+        "ON": 326
+      }
+    }
+  },
+  "condition": {
+    "records": 6000,
+    "training": 4200,
+    "unusedValidation": 900,
+    "test": 900,
+    "correct": 900,
+    "singleCorrect": 900,
+    "matrix": {
+      "Normal": {
+        "Normal": 504
+      },
+      "Maintenance Attention": {
+        "Maintenance Attention": 135
+      },
+      "Inspection Recommended": {
+        "Inspection Recommended": 261
+      }
+    }
+  }
+}
