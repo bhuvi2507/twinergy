@@ -1,0 +1,3 @@
+import {fanModel,fanScenarios} from './fanModel.mjs';
+export function predictFan(row){const votes=fanModel.trees.map(tree=>{let i=0;while(tree[i][0]>=0){const [f,t,l,r]=tree[i];i=row[fanModel.features[f]]<=t?l:r;}return fanModel.classes[tree[i][4]];});const counts=Object.fromEntries(fanModel.classes.map(c=>[c,votes.filter(v=>v===c).length]));const label=fanModel.classes.reduce((a,b)=>counts[b]>counts[a]?b:a);return {label,votes,counts,agreement:counts[label]/votes.length};}
+export function scenarioFor(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return fanScenarios[h%fanScenarios.length];}

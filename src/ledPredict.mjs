@@ -1,0 +1,3 @@
+import {ledModel,ledScenarios} from './ledModel.mjs';
+export function predictLed(row){const votes=ledModel.trees.map(tree=>{let i=0;while(tree[i][0]>=0){const [f,t,l,r]=tree[i];i=Math.fround(row[ledModel.features[f]])<=t?l:r;}return ledModel.classes[tree[i][4]]});const counts=Object.fromEntries(ledModel.classes.map(c=>[c,votes.filter(v=>v===c).length]));const label=ledModel.classes.reduce((a,b)=>counts[b]>counts[a]?b:a);return {label,votes,counts,agreement:counts[label]/votes.length}}
+export function ledScenario(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return ledScenarios[h%ledScenarios.length]}
