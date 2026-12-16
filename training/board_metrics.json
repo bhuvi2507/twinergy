@@ -1,0 +1,148 @@
+{
+  "train_rows": 15246,
+  "validation": {
+    "rows": 3267,
+    "report": {
+      "Healthy": {
+        "precision": 0.9965803615046409,
+        "recall": 0.9807692307692307,
+        "f1-score": 0.9886115822631452,
+        "support": 2080.0
+      },
+      "Warning": {
+        "precision": 0.5517241379310345,
+        "recall": 0.7901234567901234,
+        "f1-score": 0.649746192893401,
+        "support": 81.0
+      },
+      "Critical": {
+        "precision": 0.8734177215189873,
+        "recall": 0.8518518518518519,
+        "f1-score": 0.8625,
+        "support": 81.0
+      },
+      "Failed": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1025.0
+      },
+      "accuracy": 0.9788797061524335,
+      "macro avg": {
+        "precision": 0.8554305552386656,
+        "recall": 0.9056861348528016,
+        "f1-score": 0.8752144437891365,
+        "support": 3267.0
+      },
+      "weighted avg": {
+        "precision": 0.9835701385200811,
+        "recall": 0.9788797061524335,
+        "f1-score": 0.9806562695842386,
+        "support": 3267.0
+      }
+    },
+    "confusion": [
+      [
+        2040,
+        40,
+        0,
+        0
+      ],
+      [
+        7,
+        64,
+        10,
+        0
+      ],
+      [
+        0,
+        12,
+        69,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1025
+      ]
+    ]
+  },
+  "test": {
+    "rows": 3267,
+    "report": {
+      "Healthy": {
+        "precision": 0.9995022399203584,
+        "recall": 0.9819070904645477,
+        "f1-score": 0.9906265416872225,
+        "support": 2045.0
+      },
+      "Warning": {
+        "precision": 0.5688073394495413,
+        "recall": 0.7654320987654321,
+        "f1-score": 0.6526315789473685,
+        "support": 81.0
+      },
+      "Critical": {
+        "precision": 0.797752808988764,
+        "recall": 0.8765432098765432,
+        "f1-score": 0.8352941176470589,
+        "support": 81.0
+      },
+      "Failed": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1060.0
+      },
+      "accuracy": 0.9797979797979798,
+      "macro avg": {
+        "precision": 0.841515597089666,
+        "recall": 0.9059705997766307,
+        "f1-score": 0.8696380595704125,
+        "support": 3267.0
+      },
+      "weighted avg": {
+        "precision": 0.983983303538609,
+        "recall": 0.9797979797979798,
+        "f1-score": 0.981436565403893,
+        "support": 3267.0
+      }
+    },
+    "confusion": [
+      [
+        2008,
+        37,
+        0,
+        0
+      ],
+      [
+        1,
+        62,
+        18,
+        0
+      ],
+      [
+        0,
+        10,
+        71,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1060
+      ]
+    ]
+  },
+  "labels": [
+    "Healthy",
+    "Warning",
+    "Critical",
+    "Failed"
+  ],
+  "capacity": 8699.145836915492,
+  "median_month": 84.5,
+  "censored": 0
+}
