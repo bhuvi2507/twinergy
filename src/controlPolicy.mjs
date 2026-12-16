@@ -1,0 +1,2 @@
+export const features=['local','fraction','people','temp','day','teacher','board','health','covered','previous','humidity','outside','windows'];
+export function policy(type,x){if(x.health===3)return false;switch(type){case 'F':return x.local>0&&x.covered===0&&(x.temp>=28||(x.temp>=25&&x.fraction>=.25)||(x.temp>=26&&x.humidity>=75));case 'L':return x.local>0&&x.day<80&&!x.covered;case 'B':return !!(x.board&&(x.people||x.teacher)&&!x.covered);case 'A':return !!((x.people||x.teacher)&&!x.covered&&x.temp>=(x.previous?25:28));default:return false}}
